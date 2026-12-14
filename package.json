@@ -1,0 +1,16 @@
+{
+  "name": "creative-ops-engine",
+  "version": "0.1.0",
+  "description": "Format registry, brief generator, render manifests and a winner/iteration log for AI-made DTC video ads.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "reset": "node -e \"import('./src/store.js').then(m => m.resetStore()).then(() => console.log('store reset to seed data'))\""
+  },
+  "license": "MIT"
+}

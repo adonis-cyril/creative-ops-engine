@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creative Ops Engine</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Creative Ops Engine</h1>
+      <p id="product-line" class="muted"></p>
+    </div>
+    <span id="mode" class="pill"></span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="formats" aria-selected="true">1. Formats and briefs</button>
+    <button role="tab" data-tab="timeline" aria-selected="false">2. Timeline and export</button>
+    <button role="tab" data-tab="log" aria-selected="false">3. Performance log</button>
+  </nav>
+
+  <main>
+    <section id="tab-formats" class="tab">
+      <div class="split">
+        <aside class="panel">
+          <h2>Format library</h2>
+          <div id="format-list" class="format-list"></div>
+          <label>Hook angle <select id="angle"></select></label>
+          <label>Hook line <select id="hook"></select></label>
+          <label>Lead character <select id="lead"></select></label>
+          <div class="row">
+            <button id="generate" class="primary">Generate brief</button>
+            <button id="add-brief" disabled>Add to log</button>
+          </div>
+          <p id="brief-status" class="muted small"></p>
+        </aside>
+        <div id="brief" class="panel grow">
+          <p class="empty">Pick a format and generate a brief.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Claims check</h2>
+        <p class="muted small">Paste any script line. It flags disease claims, guarantees and copy that names the viewer's health, the usual reasons supplement ads get rejected.</p>
+        <textarea id="claims-text" rows="3">Are you struggling with your liver? This detox your liver formula is clinically proven and cures bloating.</textarea>
+        <div class="row"><button id="claims-run">Check copy</button></div>
+        <div id="claims-out"></div>
+      </div>
+    </section>
+
+    <section id="tab-timeline" class="tab" hidden>
+      <div class="panel">
+        <label class="inline">Creative <select id="timeline-pick"></select></label>
+      </div>
+      <div class="split">
+        <div class="panel phone-wrap">
+          <div id="phone" class="phone">
+            <div class="phone-beat" id="phone-beat"></div>
+            <div class="phone-shot" id="phone-shot"></div>
+            <div class="phone-caption" id="phone-caption"></div>
+          </div>
+          <div class="row center">
+            <button id="play" class="primary">Play</button>
+            <span id="clock" class="mono"></span>
+          </div>
+        </div>
+        <div class="panel grow">
+          <h2>Scene timeline</h2>
+          <div id="timeline" class="timeline"></div>
+          <div id="scene-detail" class="scene-detail"></div>
+          <h2>Meta naming convention</h2>
+          <div id="namer" class="namer"></div>
+          <p class="mono name-out" id="name-out"></p>
+          <label>Parse an ad name <input id="name-parse" class="mono" placeholder="261214_UGC_SKEPTIC_H2_MARA_30s_9x16_v1"></label>
+          <pre id="name-parsed" class="mono small"></pre>
+          <h2>Remotion render manifest</h2>
+          <div class="row">
+            <button id="manifest-copy">Copy manifest</button>
+            <button id="manifest-download">Download inputProps for remotion render</button>
+          </div>
+          <pre id="manifest" class="code"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-log" class="tab" hidden>
+      <div id="summary" class="summary"></div>
+      <div class="panel">
+        <div class="row space">
+          <h2>Creative log</h2>
+          <div class="row">
+            <label class="file">Import Meta export (CSV)<input type="file" id="csv-file" accept=".csv,text/csv"></label>
+            <button id="csv-sample">Import sample export</button>
+            <button id="reset">Reset demo data</button>
+            <span id="reset-confirm" class="row" hidden><span class="small">Replace the whole log with demo data?</span><button id="reset-yes" class="danger">Yes, reset</button><button id="reset-no">Cancel</button></span>
+          </div>
+        </div>
+        <p id="rules" class="muted small"></p>
+        <div id="filters" class="chips"></div>
+        <p id="import-out" class="small"></p>
+        <div class="scroll"><table id="log-table"></table></div>
+      </div>
+      <div class="split">
+        <div id="detail" class="panel grow"><p class="empty">Click a row to see why it got its verdict.</p></div>
+        <div class="panel learnings">
+          <h2>What worked, by format</h2>
+          <table id="by-format"></table>
+          <h2>What worked, by hook angle</h2>
+          <table id="by-angle"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
