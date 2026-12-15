@@ -9,7 +9,7 @@ Pick a proven ad in the log, click once, and get three ready-to-produce briefs. 
 Around that one button sits the rest of the loop a DTC creative team needs to go from a few winning formats to six to ten repeatable ones:
 
 1. **Format registry and brief generator.** Six ad formats (mini-drama, animated character explainer, UGC problem-solution, long-form VSL hook pack, founder proof, myth-buster) stored as fixed beats with timing, shots and voiceover templates. Pick a format, hook angle, hook line and lead character, and it writes the full brief: scene table, VO, captions, image and video prompts, a character bible with consistency tokens, the CTA and the supplement disclaimer.
-2. **Timeline preview and render handoff.** A 9:16 or 4:5 storyboard player at real timing, a Meta ad-name builder and parser, and a Remotion `inputProps` file for each saved creative.
+2. **Slide-over inspector and render handoff.** Click any creative card to inspect its iterations, play the 9:16 storyboard at real timing, copy the structured Meta ad name, and download the Remotion `inputProps` file.
 3. **Creative log and winner engine.** Every creative is logged with who made it, its ad name, its parent and its daily delivery data. Plain rules mark each one winner, weak-hook winner, fatigued, watch, learning, loser or not live.
 4. **Claims check.** Every voiceover and caption is checked for disease claims, guarantees and copy that names the viewer's health (the Meta personal attributes rule), when a brief is generated and again when it is saved.
 
@@ -29,7 +29,7 @@ npm test             # 88 tests, node:test
 npm run reset        # restore the demo log
 ```
 
-Open `http://127.0.0.1:3456/#log` or `#timeline` to land on a tab directly.
+Open `http://127.0.0.1:3456` for the Library gallery, or switch to Studio and Learnings from the top bar.
 
 ### Live copy mode (optional)
 
@@ -107,7 +107,7 @@ A combination of format, angle, hook and lead already in the log is never planne
 
 ## Importing Meta results
 
-In Ads Manager, export at ad level with the **Day** breakdown and these columns: Ad name, Amount spent, Impressions, 3-second video plays, ThruPlays, Purchases, Purchases conversion value. Import the CSV on the Performance log tab. `public/samples/meta-export-sample.csv` shows the shape.
+In Ads Manager, export at ad level with the **Day** breakdown and these columns: Ad name, Amount spent, Impressions, 3-second video plays, ThruPlays, Purchases, Purchases conversion value. Import the CSV from the **Import CSV** button in the Library bar. `public/samples/meta-export-sample.csv` shows the shape.
 
 - Rows replace the same creative and date, so a re-import changes nothing.
 - A row is rejected with its reason, and never touches existing data, when its name is outside the convention or unknown, its date is not a real calendar date (`2026-13-41`), a number cell is malformed (`abc`, `1.2.3`), or the same ad name appears twice for one day (two ads sharing a name).
@@ -117,7 +117,7 @@ In Ads Manager, export at ad level with the **Day** breakdown and these columns:
 
 ## The Remotion handoff
 
-`GET /api/creatives/:id/manifest` returns a manifest for the person running the render, wrapped around one object, `inputProps`, which is exactly the file `remotion render --props` takes. The **Download inputProps** button on the Timeline tab saves that object on its own. From a saved manifest:
+`GET /api/creatives/:id/manifest` returns a manifest for the person running the render, wrapped around one object, `inputProps`, which is exactly the file `remotion render --props` takes. The **Download Remotion props** button inside the creative drawer's Specs & Meta tab saves that object on its own. From a saved manifest:
 
 ```bash
 jq '.inputProps' <ad-name>.manifest.json > props/<ad-name>.json
@@ -174,7 +174,7 @@ src/csv.js           Meta export import and validation
 src/llm.js           optional model rewrite with validation
 src/store.js         JSON file store, atomic writes, queued mutations
 src/seed.js          16 demo creatives with 14 days of generated data
-public/              the three-tab UI
+public/              Library gallery, slide-over drawer, Studio and Learnings UI
 ```
 
 ## Limits
